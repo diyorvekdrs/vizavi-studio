@@ -12,7 +12,7 @@ def check(n, c, x=""):
     if not c: fails.append(n)
 
 L = OD.looks()
-check("ten looks load", len(L) == 10, list(L))
+check("nineteen looks load", len(L) == 19, list(L))
 UI = Path(APPDIR) / "ui" / "looks"
 for lid, lk in L.items():
     md = OD.LOOKS_DIR / f"{lid}.md"
@@ -23,6 +23,11 @@ for lid, lk in L.items():
     check(f"{lid}: fonts present", lk["fonts"] and all((OD.LOOKS_DIR / "fonts" / f).is_file() for f in lk["fonts"]), lk["fonts"])
     check(f"{lid}: font licences", all((OD.LOOKS_DIR / "fonts" / f"OFL-{fam}.txt").is_file() for fam in lk["font_families"]))
     check(f"{lid}: recipe fonts point to assets/", all(f"url(assets/{f})" in txt for f in lk["fonts"]))
+    if lk.get("ref"):
+        ref = OD.LOOKS_DIR / "ref" / lk["ref"]
+        check(f"{lid}: working example page", (ref / "index.html").is_file() and "Working example" in txt and "VZ.onFrame" in txt)
+        check(f"{lid}: libraries it loads are bundled", all((OD.LOOKS_DIR / "vendor" / x).is_file() for x in
+              {"gsap": ["gsap.min.js"], "three": ["three/three.module.js", "three/LICENSE"]}.get(lk["libs"][0] if lk["libs"] else "", [])))
 
 o = OD.base(); o.update(name="x", style_preset="risograph")
 b = OD.brief_md(o, assets=[])
@@ -43,6 +48,13 @@ check("look fonts copied into assets", names == L["magazine_note"]["fonts"] and 
 check("font licences travel along", (pr.src / "assets" / "OFL-LaBelleAurore.txt").exists())
 E = dict(core.look_entries(pr))
 check("package has LOOK.md and three frames", "LOOK.md" in E and len([k for k in E if k.startswith("look/")]) == 3, list(E))
+for lid, want in (("voxel_build", "look/vendor/three/three.module.js"), ("line_graph", "look/vendor/gsap.min.js")):
+    o["style_preset"] = lid; (pr.src / "order.json").write_text(json.dumps(o), encoding="utf-8")
+    E = dict(core.look_entries(core.Project.open("riso", S)))
+    three = any(k.startswith("look/vendor/three/") for k in E)
+    check(f"{lid}: package has the example, its licence and only its library", "look/example/index.html" in E and
+          "look/example/LICENSE.txt" in E and want in E and ("look/vendor/gsap.min.js" in E) == ("gsap" in want)
+          and three == ("three" in want), sorted(E)[:8])
 o["style_preset"] = "cinematic_dark"; (pr.src / "order.json").write_text(json.dumps(o), encoding="utf-8")
 check("no look, no look files", core.look_entries(core.Project.open("riso", S)) == [])
 

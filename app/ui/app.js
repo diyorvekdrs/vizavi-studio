@@ -717,6 +717,7 @@ function styleList() {
 const NP = { narration: null, music: null, assets: [], script: "" };
 const opt = (obj, sel) => Object.entries(obj).map(([k, v]) => `<option value="${esc(k)}" ${k == sel ? "selected" : ""}>${esc(v)}</option>`).join("");
 const LOOK_SRC = "https://ruby-cotija-fb5.notion.site/Animation-styles-you-can-build-with-Claude-or-Codex-3fa28691eca3814ebb34c73a7cc261bf";
+const LOOK_SRC2 = "https://github.com/artemnovitckii/claude-animation-skills";
 const styleName = k => { const l = ((S.meta && S.meta.looks) || []).find(x => x.id === k); return l ? `${l.name} look` : nice(k); };
 const optl = (arr, sel, label = v => v) => arr.map(v => `<option value="${esc(v)}" ${v == sel ? "selected" : ""}>${esc(label(v))}</option>`).join("");
 const LANG = { uz: "Uzbek", auto: "Detect automatically", en: "English", ru: "Russian", tr: "Turkish", kk: "Kazakh", ky: "Kyrgyz",
@@ -862,7 +863,7 @@ async function fillForm(o, preset, keep = {}) {
       <span class="lthumb"><img src="/ui/looks/${esc(l.id)}.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" src="/ui/looks/${esc(l.id)}.mp4"></video></span>
       <b>${esc(l.name)}</b><small class="quiet">${esc(l.suits)}</small>
       <span class="lsw">${(l.swatch || []).map(c => `<i style="background:${esc(c)}"></i>`).join("")}</span></label>`).join("")}</div>
-    <small class="quiet lcredit">Looks adapted from <a href="${esc(LOOK_SRC)}" target="_blank" rel="noopener">Shaan Johari's style cards</a> (@viashaan). Built in the HTML engine, any size.</small>` : ""}
+    <small class="quiet lcredit">Looks adapted from <a href="${esc(LOOK_SRC)}" target="_blank" rel="noopener">Shaan Johari's style cards</a> (@viashaan) and <a href="${esc(LOOK_SRC2)}" target="_blank" rel="noopener">Artem Novitckii's animation skills</a> (MIT). Built in the HTML engine, any size.</small>` : ""}
     <h3 class="sub" id="styHead">${looks.length ? "Or a general mood" : "General style"}</h3>
     <select id="sty" class="vh" aria-hidden="true" tabindex="-1">${optl([...looks.map(l => l.id), ...M.styles], o.style_preset, styleName)}</select>
     <div class="scards text" role="radiogroup" aria-label="General style" id="styCards">${M.styles.map(k => `<label class="scard"><input type="radio" name="sty" value="${esc(k)}" ${k === o.style_preset ? "checked" : ""} ${!styles.length && k === o.style_preset ? "data-first" : ""}>

@@ -43,7 +43,7 @@ More about features and folders: [`app/README.md`](../app/README.md).
 
 ## Looks
 
-`app/claude/looks/` holds the ten signature looks (recipes, reference frames, fonts) and `app/ui/looks/` their moving
+`app/claude/looks/` holds the 19 signature looks (recipes, reference frames, fonts) and `app/ui/looks/` their moving
 thumbnails. Sources are in `dev/looks/`:
 
 - recipes: edit `dev/looks/make_looks.py`, then `py -3 dev\looks\make_looks.py app\claude\looks`
@@ -52,6 +52,12 @@ thumbnails. Sources are in `dev/looks/`:
   `node render.js stills <id> <t1> <t2> <t3>` (times in `times.txt`; stills go to `app/claude/looks/stills/<id>_1..3.jpg`,
   the last one scaled to 480×270 is the poster `app/ui/looks/<id>.jpg`). The page loads `../fonts.css`, so copy
   `app/claude/looks/fonts*` next to `dev/looks/` first.
+- the nine looks from Artem Novitckii (`by: "artem"` in looks.json) have no canvas scene: their thumbnails and frames are
+  renders of his own pages. Clone `artemnovitckii/claude-animation-skills` as `../cas`, put `gsap.min.js` in `cas/kit/vendor/`
+  and `npm install three@0.169.0 @fontsource/montserrat` in `cas/kit/`, then in `dev/looks/artem/`: `python prep.py ../cas .`
+  (fills each page with its example), `node render.js <skill>/.work/spec fr/<skill> 24` per quick skill,
+  `node render2.js sf|zach fr/<name> 24 <t0> <t1>` for the two engines, and `bash mk.sh` (clips, posters, frames in `out/`).
+  The working pages in `app/claude/looks/ref/` are the filled pages from `prep.py`.
 
 ## Languages
 

@@ -1,12 +1,15 @@
 """Writes app/claude/looks/: looks.json (cards in New project) and one LOOK recipe per look (what Claude reads).
 Recipes are written for Vizavi Studio's HTML engine and any frame size. The ten looks are adapted from
-Shaan Johari's "Animation styles you can build with Claude (or Codex)" (@viashaan) – credited in README.md."""
-import json, sys
+Shaan Johari's "Animation styles you can build with Claude (or Codex)" (@viashaan); nine more from Artem Novitckii's
+claude-animation-skills (MIT), which also ship his working page (ref/<id>/) – both credited in README.md."""
+import json, re, sys
 from pathlib import Path
 
 OUT = Path(sys.argv[1])
 SOURCE = ("Shaan Johari – “Animation styles you can build with Claude (or Codex)”",
           "https://ruby-cotija-fb5.notion.site/Animation-styles-you-can-build-with-Claude-or-Codex-3fa28691eca3814ebb34c73a7cc261bf")
+SOURCES = {"shaan": {"title": SOURCE[0], "url": SOURCE[1]},
+           "artem": {"title": "Artem Novitckii – claude-animation-skills (MIT)", "url": "https://github.com/artemnovitckii/claude-animation-skills"}}
 
 L = [
  dict(id="glow_orb", name="Glow Orb", family="Glowing 2D", dark=True,
@@ -185,6 +188,128 @@ L = [
       sizes="Any size: the object fills ~50 % of the frame height; on 9:16 put the label above the drawing and keep dimensions out of the bottom fifth."),
 ]
 
+# Adapted from Artem Novitckii's claude-animation-skills (MIT): each look also ships his working page as look/example/.
+A = dict(by="artem")
+L += [
+ dict(A, id="line_graph", name="Line Graph", family="Minimal data", dark=False, libs=["gsap"], ref="line_graph",
+      suits="Growth and results: one real number that climbs – followers, revenue, savings, progress.",
+      swatch=["#FFFFFF", "#111111", "#8A8A8A", "#E6E6E6"],
+      fonts={"Inter": ["500"], "Inter Tight": ["700"]},
+      look=["White (or black) ground, nothing else on it: one smooth black line, two faint gridlines, small grey axis labels, one plain label above one big number.",
+            "Type: the number in Inter Tight Bold, huge (~11 % of frame height), tight tracking, on one line – it shrinks itself if long. Label and axis in Inter Medium, small and grey.",
+            "Line ~0.8 % of the short side, round caps, a solid dot at its tip and a thin dotted drop line under the tip."],
+      motion=["The line draws itself left to right on one slow ease (power1.inOut, ~2.5 s); the number counts with the tip – it shows the value under the tip, never runs ahead.",
+              "It lands on the exact final value and holds at least a second. Nothing else moves."],
+      never=["Invented data: use the user's numbers (from the narration or brief); if only a start and end are given, say the curve is illustrative.",
+             "Callouts, chips like “83× growth”, arrows, confetti or marketing words on the graphic.",
+             "A second line, a bar chart, colour gradients, 3D."],
+      sizes="9:16: label and number in the top third, graph below. 16:9: number on the left third, graph on the right two thirds. 1:1: number on top, graph below, tighter."),
+ dict(A, id="hairline", name="Hairline", family="Black-and-white line art", dark=True, libs=["gsap"], ref="hairline",
+      suits="Quiet ideas about steady progress or one thing becoming many: habits, compounding, patience, choices.",
+      swatch=["#000000", "#F2F2F2", "#6B6B6B", "#FFFFFF"],
+      fonts={"Poppins": ["400"]},
+      look=["Pure black (or pure white) ground, hairline strokes (~0.25 % of the short side) in near-white, one or a few solid white dots, a little sparkle dust at the payoff.",
+            "One motif per idea: steps a dot climbs (`look/example/index.html`), or a dot that grows into a branching tree whose tips light up (`look/example/tree.html`). Invent a new motif the same way (a maze, a line that wanders, a circle that fills).",
+            "Type: one quiet lowercase line in Poppins Regular, ~3.5 % of frame height, ending with a full stop; it swaps to a second line at the payoff."],
+      motion=["Lines draw on (stroke-dash), the dot hops on small eased arcs; everything calm and even, one thing at a time.",
+              "Payoff: an orbit or ring draws around the dot (or the tips light up), a pulse ring goes out once, the text swaps to line two. Hold after it."],
+      never=["Colour, gradients, glow, thick strokes or filled shapes beyond the dots.",
+             "Bold, capitals, emojis or exclamation marks.",
+             "More than one line of text on screen."],
+      sizes="9:16: text near the top, motif in the middle. 16:9: motif centred, text above it. 1:1: same as 16:9, tighter."),
+ dict(A, id="flat_space", name="Flat Space", family="Flat-vector explainer", dark=True, libs=["gsap"], ref="flat_space",
+      suits="Science, space and size comparisons, “did you know” facts – anything that should feel like a clear explainer.",
+      swatch=["#140C3F", "#0C0830", "#FF4F8B", "#36C5F0"],
+      fonts={"Poppins": ["500", "600"]},
+      look=["Deep navy-purple space: a vertical gradient (~#140C3F → #0C0830), a soft purple haze, small purple and white stars and a few four-point sparkles.",
+            "Flat bodies: a base colour, darker blotches or bands, a dark night side on one side (one light direction for everything) and a soft blurred halo.",
+            "Labels: rounded pills in bright colours (pink, cyan, yellow, green) with white Poppins SemiBold; one hero tag at the payoff. One white caption at a time, low and centred, sentence case."],
+      motion=["Things drop or slide in one at a time with a small overshoot (back.out); stars twinkle; the payoff tag pops with a small pulse.",
+              "One idea per shot, cut or slide to the next; slow drift keeps holds alive."],
+      never=["Wrong facts or numbers – this style looks authoritative; check every figure.",
+             "Copying Kurzgesagt's characters (the birds), logo or artwork; the style is the influence, not their drawings.",
+             "Paragraphs on screen, more than one caption at a time, photographs."],
+      sizes="9:16: subjects stacked in the middle, caption low. 16:9: subjects across the frame, caption low centre. 1:1: tighter stack."),
+ dict(A, id="map_route", name="Map Route", family="3D map", dark=False, libs=["three"], ref="map_route",
+      suits="Trips and places: getting from A to B, where something is, a journey told on a map.",
+      swatch=["#F4F5F7", "#FFFFFF", "#2F7CF6", "#E8453C"],
+      fonts={"Inter": ["500", "600", "700"]},
+      look=["A clean white 3D city seen from above at an angle: white blocks with soft shadows, green parks, a light blue river, small grey place labels.",
+            "One coloured route (accent, e.g. #2F7CF6) with a moving dot; a red pin; a white rounded ETA card with an icon and a destination card, Inter.",
+            "Soft daylight, no textures, no clutter."],
+      motion=["The route draws itself start → destination while the camera follows the moving dot; the ETA counts down.",
+              "The pin drops with a bounce, the destination card pops, the camera pulls back to show the whole trip, then holds."],
+      never=["Real map tiles, logos of map apps or real street data you don't have – names are decoration unless the user gave them.",
+             "More than one route, extra arrows or callouts.",
+             "Dark mode or neon."],
+      sizes="9:16: the route runs bottom to top, cards top and middle. 16:9: route runs left to right, cards on the right. 1:1: diagonal route."),
+ dict(A, id="exploded_view", name="Exploded View", family="3D product", dark=True, libs=["three"], ref="exploded_view",
+      suits="How something is made or what's inside: a device, a product, a layered idea, “every part labelled”.",
+      swatch=["#15161A", "#2A2C33", "#F08A5D", "#EDEDED"],
+      fonts={"Inter": ["500", "600", "700"], "JetBrains Mono": ["500"]},
+      look=["A dark studio backdrop with a soft floor glow; the object floats and turns slowly, lit like a product shot (studio environment, soft reflections).",
+            "Layers are rounded slabs with canvas-drawn textures (screen, board, battery). A small mono header top-left, an accent bar.",
+            "Labels in a right-hand column: number in JetBrains Mono, name in Inter SemiBold, a one-line note in grey; thin leader lines from each part to its label."],
+      motion=["Assembled first, then the layers lift apart one by one in a set order while the object keeps turning.",
+              "Leader lines draw out to the labels as each part settles; hold on the fully exploded, labelled view."],
+      never=["More than six labels, slogans in the notes (facts or one dry joke only).",
+             "Labels over the object, a light background, real brand logos on the object.",
+             "Fast spins or camera shake."],
+      sizes="9:16: object centre-left, labels in a right column. 16:9: object on the left half, labels on the right half. 1:1: object top, labels under it in two columns."),
+ dict(A, id="low_poly", name="Low-Poly PS1", family="Retro 3D", dark=True, libs=["three"], ref="low_poly",
+      suits="True, slightly sad or strange stories: animals, history, odd facts, nostalgia.",
+      swatch=["#4A3424", "#C9A27A", "#F2D64B", "#1A1A1A"],
+      fonts={"Inter": ["700"]},
+      look=["PS1/N64-era 3D: render small (~360 px wide) and show it 3× with nearest-neighbour scaling, so pixels are chunky.",
+            "Vertices snap slightly in the shader (wobble), colours are dithered, lighting is flat and warm; models are a few boxes, cones and cylinders; textures drawn in code at 16–64 px with nearest filtering.",
+            "Small yellow captions with a thin black outline about two thirds down; signs in a tiny pixel font drawn in code."],
+      motion=["A wide lens close to the subject, slow and steady; one event carries the shot (in the example a train passes and reveals the dog).",
+              "Time passing is shown by the world changing (petals turn to snow), not by text."],
+      never=["Smooth high-resolution rendering, soft shadows or modern lighting.",
+             "Big captions or more than one line at a time.",
+             "Characters or assets from real games."],
+      sizes="9:16: subject in the middle third, caption at two thirds down. 16:9: subject centre, caption low. 1:1: subject centre."),
+ dict(A, id="voxel_build", name="Voxel Build", family="Blocky 3D", dark=False, libs=["three"], ref="voxel_build",
+      suits="Building something step by step: a goal, a project, a home, “block by block” stories.",
+      swatch=["#8EC5FF", "#5FA83A", "#8B5A2B", "#FFFFFF"],
+      fonts={"Pixelify Sans": ["700"]},
+      look=["A blocky voxel world on a grassy hill: flat blocky clouds, small trees, flowers, terraced grass and dirt.",
+            "Every texture drawn in code on a 16×16 canvas with nearest-neighbour filtering (planks, logs, stone, grass).",
+            "Captions in Pixelify Sans Bold, white with a dark outline; line one drops in letter by letter, the payoff word slams in."],
+      motion=["The build assembles block by block in order – foundation, walls, roof, the last block – each block dropping in with a bounce; position and scale are functions of time only.",
+              "Payoff: the last piece slams in with a puff of dust, the windows light up warm, smoke rises. Hold."],
+      never=["Mojang's textures, logos, characters or the word “Minecraft” on screen.",
+             "A whole world: one satisfying build, one payoff.",
+             "Smooth shapes or realistic materials."],
+      sizes="9:16: the build in the middle, captions in the top third. 16:9: build centre, caption above. 1:1: build centre."),
+ dict(A, id="stick_figure", name="Stick-Figure Explainer", family="Cartoon 2D", dark=False, libs=[], ref="stick_figure",
+      suits="“What if” and “why” explainers, history and fun facts told with characters – the classic faceless-channel short.",
+      swatch=["#7FD3F7", "#F4C542", "#221C22", "#FFFFFF"],
+      fonts={"Poppins": ["700"], "Lora": ["400", "600", "700"]},
+      look=["A bright saturated cartoon world drawn on canvas with thick ink outlines (#221C22): sky, sea, props, soft contact shadows.",
+            "Stick people with big white round heads and expressive faces (eyes, brows, mouth), hats and props; the rig is in `look/example/chars.js`.",
+            "Captions: Poppins Bold, white with a dark outline, 1–2 words, lowercase, no punctuation, about 70 % down (`capText()` in main.js)."],
+      motion=["Constant camera life: slow push-ins with handheld drift; a new idea gets a new setup every 2–4 s.",
+              "Whip transitions with motion blur between setups; an impact is a burst, a shake and a flash."],
+      never=["Long captions or em dashes on screen.",
+             "Still frames: something always moves.",
+             "Faces or key props in the caption band."],
+      sizes="9:16 as in the example (1080×1920). 16:9: widen the sets, keep captions low centre. 1:1: tighter framing."),
+ dict(A, id="cartoon_3d", name="3D Cartoon What-If", family="3D cartoon", dark=False, libs=["three"], ref="cartoon_3d",
+      suits="“What if” and “could X really…” science shorts with people, objects and impacts.",
+      swatch=["#8FB8E8", "#A9AEB5", "#E23B3B", "#FFFFFF"],
+      fonts={"Montserrat": ["700"]},
+      look=["A bright blue studio sky, soft daylight and shadows, depth of field, bloom on hot things, light grain.",
+            "Procedural cartoon people (simple shapes, big expressive faces) and props built in three.js (`look/example/src/human.js`, `props.js`); metal reads as metal.",
+            "Captions: white Montserrat Bold, 1–3 words, lower third."],
+      motion=["Quick cuts on caption beats, a shot every 2–4 s, the mechanism shot longest; one dip to black on the “But” turn.",
+              "Slow motion on the impact, a short camera shake, sparks; a red ripple shows force spreading."],
+      never=["Realistic gore or harm to people – impacts hit armour, objects and props.",
+             "Long captions, captions over faces.",
+             "Stateful animation: `update(t)` depends only on t (a render can start mid-shot)."],
+      sizes="9:16 as in the example (designed at 720×1280, scale it to the output). 16:9: wider shots, captions low centre. 1:1: tighter framing."),
+]
+
 GENERAL_NEVER = ["No neon glow unless the look is built on glow.", "No particle bursts or sparkles.",
                  "No crossfades – things change shape or cut, they don't dissolve.",
                  "No bounce on everything: choose the one moment that bounces.", "No camera shake, no lens flares.",
@@ -193,7 +318,9 @@ GENERAL_NEVER = ["No neon glow unless the look is built on glow.", "No particle 
 FONT_FILES = {"Outfit": "outfit", "Plus Jakarta Sans": "plus-jakarta-sans", "Inter Tight": "inter-tight", "Syncopate": "syncopate",
               "Share Tech Mono": "share-tech-mono", "Bodoni Moda": "bodoni-moda", "Newsreader": "newsreader",
               "La Belle Aurore": "la-belle-aurore", "Instrument Serif": "instrument-serif", "Schibsted Grotesk": "schibsted-grotesk",
-              "Bricolage Grotesque": "bricolage-grotesque", "Public Sans": "public-sans", "Barlow Semi Condensed": "barlow-semi-condensed"}
+              "Bricolage Grotesque": "bricolage-grotesque", "Public Sans": "public-sans", "Barlow Semi Condensed": "barlow-semi-condensed",
+              "Inter": "inter", "JetBrains Mono": "jetbrains-mono", "Pixelify Sans": "pixelify-sans", "Poppins": "poppins",
+              "Lora": "lora", "Montserrat": "montserrat"}
 FONTDIR = OUT / "fonts"
 
 
@@ -202,7 +329,8 @@ def files_for(fam, weights):
     for w in weights:
         style = "italic" if w.endswith("i") else "normal"
         num = w.rstrip("i")
-        out += sorted(p.name for p in FONTDIR.glob(f"{FONT_FILES[fam]}-*-{num}-{style}.woff2"))
+        pat = re.compile(rf"{FONT_FILES[fam]}-(latin|latin-ext|cyrillic)-{num}-{style}\.woff2")   # "inter-*" must not match inter-tight
+        out += sorted(p.name for p in FONTDIR.glob(f"{FONT_FILES[fam]}-*-{num}-{style}.woff2") if pat.fullmatch(p.name))
     return out
 
 
@@ -212,6 +340,32 @@ for line in (OUT / "fonts.css").read_text(encoding="utf-8").splitlines():
     m = re.search(r"url\(fonts/([^)]+)\)", line)
     if m:
         CSS[m[1]] = line.replace("url(fonts/", "url(assets/")
+
+
+LIBS = {"gsap": "`look/vendor/gsap.min.js` (GSAP 3.13)",
+        "three": "`look/vendor/three/` (three.js r169 + the addons the example imports)"}
+
+
+def example(l):
+    libs = [LIBS[x] for x in l["libs"]]
+    return ["## Working example (`look/example/`)",
+            "A finished, working scene in this look (fixed 1080×1920 unless it says otherwise), adapted from Artem Novitckii's "
+            "claude-animation-skills (MIT, `look/example/LICENSE.txt`). Read it for technique – how the shapes, textures, light and "
+            "motion are made – then build this project's own scenes from the narration and brief. Never ship the example scene itself.", "",
+            "## Wiring it into the HTML engine",
+            "- Copy what you use into `episode/`: your page and scripts" + (", and " + " and ".join(libs) + " as `episode/vendor/...`" if libs else "")
+            + ". Everything stays local – no CDN.",
+            "- Load `vz.js` first and put everything visible inside `<div id=\"stage\">`.",
+            "- Time comes only from the renderer: " + ("a GSAP timeline is built `{paused: true}` and driven by `VZ.onFrame(t => tl.seek(t, false))`; "
+            if "gsap" in l["libs"] else "") + ("three.js draws in `VZ.onFrame(t => renderAt(t))`; " if "three" in l["libs"] else "")
+            + ("the canvas draws frame `Math.round(t * fps)` in `VZ.onFrame`; " if not l["libs"] else "")
+            + "remove `hf-seek` listeners, `requestAnimationFrame` loops, `performance.now()` and `?render=1` switches. Async setup → `VZ.waitFor(promise)`.",
+            "- Fonts: use the `@font-face` rules below (`assets/`), not the example's `fonts/` paths.",
+            "- Captions and cues follow the narration: `VZ.words` (final word timing), caption text as DOM text with `data-vz-caption`.",
+            "- Several sizes ordered → `responsive: true` and recompose per aspect"
+            + (" (camera aspect `VZ.W / VZ.H`, `renderer.setSize(VZ.W, VZ.H, false)`)" if "three" in l["libs"] else "") + ".",
+            *(["- WebGL renders slower than 2D: keep geometry and post-processing modest, check stills before the full render."] if "three" in l["libs"] else []),
+            ""]
 
 
 def recipe(l):
@@ -227,6 +381,7 @@ def recipe(l):
           "## How it moves", *[f"- {x}" for x in l["motion"]], "",
           "## Never", *[f"- {x}" for x in l["never"]], "",
           "## Frame sizes", l["sizes"], "",
+          *(example(l) if l.get("ref") else []),
           "## Fonts (already in this project's `assets/`)", "```css", *[CSS[f] for f in fl if f in CSS], "```", "",
           "## Before you hand it over",
           "Watch the motion strips the checks make and hold each beat against “How it moves” and “Never”: those words "
@@ -238,7 +393,8 @@ cards = []
 for l in L:
     md, fl = recipe(l)
     (OUT / f"{l['id']}.md").write_text(md, encoding="utf-8")
-    cards.append({k: l[k] for k in ("id", "name", "family", "suits", "swatch", "dark")} | {"fonts": fl, "font_families": [f.replace(" ", "") for f in l["fonts"]], "engine": "html"})
-(OUT / "looks.json").write_text(json.dumps({"source": {"title": SOURCE[0], "url": SOURCE[1]}, "general_never": GENERAL_NEVER,
+    cards.append({k: l[k] for k in ("id", "name", "family", "suits", "swatch", "dark")} | {"fonts": fl, "font_families": [f.replace(" ", "") for f in l["fonts"]], "engine": "html",
+                  "by": l.get("by", "shaan"), "libs": l.get("libs", []), "ref": l.get("ref", "")})
+(OUT / "looks.json").write_text(json.dumps({"source": {"title": SOURCE[0], "url": SOURCE[1]}, "sources": SOURCES, "general_never": GENERAL_NEVER,
                                             "looks": cards}, indent=1, ensure_ascii=False), encoding="utf-8")
 print(len(cards), "looks")

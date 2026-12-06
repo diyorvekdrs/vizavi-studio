@@ -3,6 +3,16 @@
   "title": "Shaan Johari – “Animation styles you can build with Claude (or Codex)”",
   "url": "https://ruby-cotija-fb5.notion.site/Animation-styles-you-can-build-with-Claude-or-Codex-3fa28691eca3814ebb34c73a7cc261bf"
  },
+ "sources": {
+  "shaan": {
+   "title": "Shaan Johari – “Animation styles you can build with Claude (or Codex)”",
+   "url": "https://ruby-cotija-fb5.notion.site/Animation-styles-you-can-build-with-Claude-or-Codex-3fa28691eca3814ebb34c73a7cc261bf"
+  },
+  "artem": {
+   "title": "Artem Novitckii – claude-animation-skills (MIT)",
+   "url": "https://github.com/artemnovitckii/claude-animation-skills"
+  }
+ },
  "general_never": [
   "No neon glow unless the look is built on glow.",
   "No particle bursts or sparkles.",
@@ -33,7 +43,10 @@
    "font_families": [
     "Outfit"
    ],
-   "engine": "html"
+   "engine": "html",
+   "by": "shaan",
+   "libs": [],
+   "ref": ""
   },
   {
    "id": "frosted_glass",
@@ -58,7 +71,10 @@
    "font_families": [
     "PlusJakartaSans"
    ],
-   "engine": "html"
+   "engine": "html",
+   "by": "shaan",
+   "libs": [],
+   "ref": ""
   },
   {
    "id": "one_take",
@@ -83,7 +99,10 @@
    "font_families": [
     "InterTight"
    ],
-   "engine": "html"
+   "engine": "html",
+   "by": "shaan",
+   "libs": [],
+   "ref": ""
   },
   {
    "id": "crt_glow",
@@ -106,7 +125,10 @@
     "Syncopate",
     "ShareTechMono"
    ],
-   "engine": "html"
+   "engine": "html",
+   "by": "shaan",
+   "libs": [],
+   "ref": ""
   },
   {
    "id": "oscilloscope",
@@ -126,7 +148,10 @@
    "font_families": [
     "ShareTechMono"
    ],
-   "engine": "html"
+   "engine": "html",
+   "by": "shaan",
+   "libs": [],
+   "ref": ""
   },
   {
    "id": "magazine_note",
@@ -157,7 +182,10 @@
     "Newsreader",
     "LaBelleAurore"
    ],
-   "engine": "html"
+   "engine": "html",
+   "by": "shaan",
+   "libs": [],
+   "ref": ""
   },
   {
    "id": "blue_editorial",
@@ -179,7 +207,10 @@
     "InstrumentSerif",
     "SchibstedGrotesk"
    ],
-   "engine": "html"
+   "engine": "html",
+   "by": "shaan",
+   "libs": [],
+   "ref": ""
   },
   {
    "id": "risograph",
@@ -200,7 +231,10 @@
    "font_families": [
     "BricolageGrotesque"
    ],
-   "engine": "html"
+   "engine": "html",
+   "by": "shaan",
+   "libs": [],
+   "ref": ""
   },
   {
    "id": "swiss_grid",
@@ -222,7 +256,10 @@
    "font_families": [
     "PublicSans"
    ],
-   "engine": "html"
+   "engine": "html",
+   "by": "shaan",
+   "libs": [],
+   "ref": ""
   },
   {
    "id": "blueprint",
@@ -245,7 +282,266 @@
    "font_families": [
     "BarlowSemiCondensed"
    ],
-   "engine": "html"
+   "engine": "html",
+   "by": "shaan",
+   "libs": [],
+   "ref": ""
+  },
+  {
+   "id": "line_graph",
+   "name": "Line Graph",
+   "family": "Minimal data",
+   "suits": "Growth and results: one real number that climbs – followers, revenue, savings, progress.",
+   "swatch": [
+    "#FFFFFF",
+    "#111111",
+    "#8A8A8A",
+    "#E6E6E6"
+   ],
+   "dark": false,
+   "fonts": [
+    "inter-latin-500-normal.woff2",
+    "inter-latin-ext-500-normal.woff2",
+    "inter-tight-cyrillic-700-normal.woff2",
+    "inter-tight-latin-700-normal.woff2",
+    "inter-tight-latin-ext-700-normal.woff2"
+   ],
+   "font_families": [
+    "Inter",
+    "InterTight"
+   ],
+   "engine": "html",
+   "by": "artem",
+   "libs": [
+    "gsap"
+   ],
+   "ref": "line_graph"
+  },
+  {
+   "id": "hairline",
+   "name": "Hairline",
+   "family": "Black-and-white line art",
+   "suits": "Quiet ideas about steady progress or one thing becoming many: habits, compounding, patience, choices.",
+   "swatch": [
+    "#000000",
+    "#F2F2F2",
+    "#6B6B6B",
+    "#FFFFFF"
+   ],
+   "dark": true,
+   "fonts": [
+    "poppins-latin-400-normal.woff2",
+    "poppins-latin-ext-400-normal.woff2"
+   ],
+   "font_families": [
+    "Poppins"
+   ],
+   "engine": "html",
+   "by": "artem",
+   "libs": [
+    "gsap"
+   ],
+   "ref": "hairline"
+  },
+  {
+   "id": "flat_space",
+   "name": "Flat Space",
+   "family": "Flat-vector explainer",
+   "suits": "Science, space and size comparisons, “did you know” facts – anything that should feel like a clear explainer.",
+   "swatch": [
+    "#140C3F",
+    "#0C0830",
+    "#FF4F8B",
+    "#36C5F0"
+   ],
+   "dark": true,
+   "fonts": [
+    "poppins-latin-500-normal.woff2",
+    "poppins-latin-ext-500-normal.woff2",
+    "poppins-latin-600-normal.woff2",
+    "poppins-latin-ext-600-normal.woff2"
+   ],
+   "font_families": [
+    "Poppins"
+   ],
+   "engine": "html",
+   "by": "artem",
+   "libs": [
+    "gsap"
+   ],
+   "ref": "flat_space"
+  },
+  {
+   "id": "map_route",
+   "name": "Map Route",
+   "family": "3D map",
+   "suits": "Trips and places: getting from A to B, where something is, a journey told on a map.",
+   "swatch": [
+    "#F4F5F7",
+    "#FFFFFF",
+    "#2F7CF6",
+    "#E8453C"
+   ],
+   "dark": false,
+   "fonts": [
+    "inter-latin-500-normal.woff2",
+    "inter-latin-ext-500-normal.woff2",
+    "inter-latin-600-normal.woff2",
+    "inter-latin-ext-600-normal.woff2",
+    "inter-latin-700-normal.woff2",
+    "inter-latin-ext-700-normal.woff2"
+   ],
+   "font_families": [
+    "Inter"
+   ],
+   "engine": "html",
+   "by": "artem",
+   "libs": [
+    "three"
+   ],
+   "ref": "map_route"
+  },
+  {
+   "id": "exploded_view",
+   "name": "Exploded View",
+   "family": "3D product",
+   "suits": "How something is made or what's inside: a device, a product, a layered idea, “every part labelled”.",
+   "swatch": [
+    "#15161A",
+    "#2A2C33",
+    "#F08A5D",
+    "#EDEDED"
+   ],
+   "dark": true,
+   "fonts": [
+    "inter-latin-500-normal.woff2",
+    "inter-latin-ext-500-normal.woff2",
+    "inter-latin-600-normal.woff2",
+    "inter-latin-ext-600-normal.woff2",
+    "inter-latin-700-normal.woff2",
+    "inter-latin-ext-700-normal.woff2",
+    "jetbrains-mono-latin-500-normal.woff2",
+    "jetbrains-mono-latin-ext-500-normal.woff2"
+   ],
+   "font_families": [
+    "Inter",
+    "JetBrainsMono"
+   ],
+   "engine": "html",
+   "by": "artem",
+   "libs": [
+    "three"
+   ],
+   "ref": "exploded_view"
+  },
+  {
+   "id": "low_poly",
+   "name": "Low-Poly PS1",
+   "family": "Retro 3D",
+   "suits": "True, slightly sad or strange stories: animals, history, odd facts, nostalgia.",
+   "swatch": [
+    "#4A3424",
+    "#C9A27A",
+    "#F2D64B",
+    "#1A1A1A"
+   ],
+   "dark": true,
+   "fonts": [
+    "inter-latin-700-normal.woff2",
+    "inter-latin-ext-700-normal.woff2"
+   ],
+   "font_families": [
+    "Inter"
+   ],
+   "engine": "html",
+   "by": "artem",
+   "libs": [
+    "three"
+   ],
+   "ref": "low_poly"
+  },
+  {
+   "id": "voxel_build",
+   "name": "Voxel Build",
+   "family": "Blocky 3D",
+   "suits": "Building something step by step: a goal, a project, a home, “block by block” stories.",
+   "swatch": [
+    "#8EC5FF",
+    "#5FA83A",
+    "#8B5A2B",
+    "#FFFFFF"
+   ],
+   "dark": false,
+   "fonts": [
+    "pixelify-sans-latin-700-normal.woff2",
+    "pixelify-sans-latin-ext-700-normal.woff2"
+   ],
+   "font_families": [
+    "PixelifySans"
+   ],
+   "engine": "html",
+   "by": "artem",
+   "libs": [
+    "three"
+   ],
+   "ref": "voxel_build"
+  },
+  {
+   "id": "stick_figure",
+   "name": "Stick-Figure Explainer",
+   "family": "Cartoon 2D",
+   "suits": "“What if” and “why” explainers, history and fun facts told with characters – the classic faceless-channel short.",
+   "swatch": [
+    "#7FD3F7",
+    "#F4C542",
+    "#221C22",
+    "#FFFFFF"
+   ],
+   "dark": false,
+   "fonts": [
+    "poppins-latin-700-normal.woff2",
+    "poppins-latin-ext-700-normal.woff2",
+    "lora-latin-400-normal.woff2",
+    "lora-latin-ext-400-normal.woff2",
+    "lora-latin-600-normal.woff2",
+    "lora-latin-ext-600-normal.woff2",
+    "lora-latin-700-normal.woff2",
+    "lora-latin-ext-700-normal.woff2"
+   ],
+   "font_families": [
+    "Poppins",
+    "Lora"
+   ],
+   "engine": "html",
+   "by": "artem",
+   "libs": [],
+   "ref": "stick_figure"
+  },
+  {
+   "id": "cartoon_3d",
+   "name": "3D Cartoon What-If",
+   "family": "3D cartoon",
+   "suits": "“What if” and “could X really…” science shorts with people, objects and impacts.",
+   "swatch": [
+    "#8FB8E8",
+    "#A9AEB5",
+    "#E23B3B",
+    "#FFFFFF"
+   ],
+   "dark": false,
+   "fonts": [
+    "montserrat-latin-700-normal.woff2",
+    "montserrat-latin-ext-700-normal.woff2"
+   ],
+   "font_families": [
+    "Montserrat"
+   ],
+   "engine": "html",
+   "by": "artem",
+   "libs": [
+    "three"
+   ],
+   "ref": "cartoon_3d"
   }
  ]
 }

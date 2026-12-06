@@ -1012,6 +1012,14 @@ def look_entries(pr):
     E = [("LOOK.md", OD.LOOKS_DIR / f"{lk['id']}.md")]
     for f in sorted((OD.LOOKS_DIR / "stills").glob(f"{lk['id']}_*.jpg")):
         E.append((f"look/{f.name}", f))
+    if lk.get("ref"):   # a working example page + the libraries it loads + its licence
+        ref = OD.LOOKS_DIR / "ref" / lk["ref"]
+        E += [(f"look/example/{f.relative_to(ref).as_posix()}", f) for f in sorted(ref.rglob("*")) if f.is_file()]
+        E.append(("look/example/LICENSE.txt", OD.LOOKS_DIR / "ref" / "LICENSE.txt"))
+        for lib in lk.get("libs", []):
+            v = OD.LOOKS_DIR / "vendor"
+            E += [(f"look/vendor/{f.relative_to(v).as_posix()}", f) for f in sorted(v.rglob("*"))
+                  if f.is_file() and (f.name == "gsap.min.js") == (lib == "gsap")]
     return E
 
 
